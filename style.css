@@ -1,0 +1,24 @@
+*{box-sizing:border-box}body{margin:0;background:#f5f4ee;color:#1a3432;font:15px/1.5 Inter,Arial,sans-serif}
+header,.bar{display:flex;align-items:center;gap:14px;flex-wrap:wrap}header{background:#123832;color:white;padding:17px 5%}header b{font-size:24px;letter-spacing:-1px}header span,.bar span,strong{font:600 12px monospace}header span{color:#b7e5ce}header button{margin-left:auto}
+main{width:91%;max-width:1390px;margin:auto}h1{font:normal clamp(32px,4vw,52px) Georgia,serif;letter-spacing:-2px;margin:22px auto 22px 0}
+h2{font-size:20px;margin:0 auto 0 0;letter-spacing:-.6px}
+section,aside,details{background:white;border:1px solid #dedfd7;border-radius:18px;padding:23px;min-width:0}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 305px;gap:20px;align-items:start}aside{background:#173f38;color:white}
+button,select,input{font:600 14px Arial,sans-serif;border:1px solid #ced7d4;padding:11px;border-radius:8px;color:#18382e;background:white;max-width:100%}
+button,summary{cursor:pointer}button:hover{box-shadow:inset 0 0 0 2px #40ac81}button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #0086cc}
+label{font-weight:600;font-size:13px}aside label{display:block;margin-top:20px;color:#cfdfd9}aside input,aside select,aside button{width:100%;display:block;margin-top:7px}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:10px}#book{background:#e0fb83;padding:15px}#demo{background:none;color:white;border:0;font-size:12px}
+#hint{padding:14px 0;font-size:14px;color:#e0fb83}#hint button{padding:6px;margin:6px 0}
+.scroll{overflow:auto;margin-top:16px}#board{min-width:640px}
+.lane{display:grid;grid-template-columns:118px repeat(16,minmax(0,1fr));align-items:center;border-bottom:1px solid #e9eeeb;min-height:63px;font-size:14px}
+.lane:first-child{min-height:32px;color:#65756f;font:12px monospace}
+.lane>*{grid-row:1}.lane button{min-width:0;overflow:hidden;height:48px;background:var(--paint,#f8f9f6);padding:5px;border:1px solid white;text-align:left;font-size:13px}
+.lane .free{border-radius:0;border-left:1px dotted #dfe7df}.lane .free:hover{background:#def6cf}
+.lane small{display:block;font-size:11px;white-space:nowrap}p{font-size:13px;color:#647771;margin-bottom:22px}
+.ticket{margin-top:9px;background:#f7f6f1;padding:11px;border-radius:10px;overflow-wrap:anywhere}.ticket button{margin-left:auto;padding:7px}#manage{margin-bottom:14px}
+strong{background:#e7f6da;padding:7px 10px;border-radius:6px}#notice:not(:empty){background:#ffe8b7;padding:10px;margin:12px 0;border-radius:8px}
+details{margin:18px 0}summary{font-weight:bold}#log{max-height:250px;overflow:auto}
+@media(max-width:980px){.layout{grid-template-columns:minmax(0,1fr)}section,aside{padding:14px}.bar{gap:9px}h1{margin-bottom:4px}main>.bar{margin-bottom:17px}header span{display:none}}
+header b,.ticket b{margin-right:12px}
+.bar label{margin-right:6px}
+#board .lane>b{position:sticky;left:0;background:white;z-index:1;padding:10px 0}

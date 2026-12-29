@@ -1,0 +1,23 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BenchBay</title><link rel="stylesheet" href="style.css">
+<header><b>◩　BenchBay</b><span>FABRICATION LAB　 /　 01</span><button id="save">Export day ↓</button></header>
+<main>
+<div class="bar"><h1>Workshop schedule</h1><label>Lab date <input type="date" id="date"></label><button id="refresh">Refresh</button></div>
+<div id="notice" role="status"></div>
+<div class="layout"><section>
+<div class="bar"><h2>Equipment</h2><strong id="usage"></strong></div>
+<div class="scroll"><div id="board"></div></div>
+<p>Choose a block to manage it, or an open slot to start a booking.</p>
+<div id="manage"></div>
+<div class="bar"><h2>Waitlist</h2><span>First request that fits</span></div><div id="queue"></div>
+</section>
+<aside><h2>Reserve equipment</h2>
+<label>Team code<input id="team" maxlength="20" value="Pulse"></label>
+<label>Machine<select id="gear"></select></label>
+<div class="pair"><label>Start<select id="start"></select></label><label>Hours<select id="duration"></select></label></div>
+<div id="hint"></div>
+<button id="book">Reserve</button>
+<button id="demo">Load sample on empty day</button>
+</aside></div>
+<details><summary>Activity history · UTC</summary><div id="log"></div></details>
+</main><script src="app.js"></script></html>
