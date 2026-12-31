@@ -1,5 +1,7 @@
 # BenchBay
 
+![Engine](https://img.shields.io/badge/Python-SQLite-126459) · [Run from a terminal](#run-from-a-terminal) · [Animated walkthrough](#local-walkthrough)
+
 Coordinate a shared fabrication lab without double-booking machines. A transactional waitlist fills newly available time when a team cancels.
 
 ![BenchBay showing 22 of 40 equipment hours booked, two waiting teams and a suggested 11 am opening for the laser cutter](./preview.png)
@@ -32,3 +34,34 @@ Use view with a day, or cancel with a day and numeric job id. Responses contain 
 Run `python -B -m unittest -v`. Eight tests use temporary databases, including a real HTTP round trip, six concurrent writers, rollback and multi-team promotion.
 
 This is a local operator tool with a fixed machine list and 08:00–16:00 hours. It has no user authentication or per-team permissions. Keep it bound to loopback. Use team codes and refresh to see changes made in another tab. History timestamps use UTC.
+
+## Local walkthrough
+
+![Animated walkthrough of BenchBay showing schedule and waitlist with synthetic data](./tour.gif)
+
+[Open the second screenshot](./example.png)
+
+### Run from a terminal
+
+Use Git and Python 3.10 or newer. The application stores changes locally. On Windows you can replace `python` with `py`.
+
+```sh
+git clone https://github.com/bini804/BenchBay.git
+cd BenchBay
+python server.py
+```
+
+Visit [localhost on port 8031](http://127.0.0.1:8031/). Stop the server with Ctrl+C. Run the Python tests from the same folder.
+
+```sh
+python -B -m unittest -v
+```
+
+### Architecture
+
+```mermaid
+flowchart LR
+    A["Machine requests"] --> B["SQLite transactions"]
+    B --> C["Schedule and waitlist"]
+```
+
